@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_travel_claims
+    description: "Modelos de stagin para la limpieza y casting inicial de los datos"
+
+    columns:
+      - name: traveler_age
+        description: "Edad del viajero asegurado, vital para el cálculo de riesgo"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_mean_to_be_between:
+              min_value: 18
+              max_value: 65
+
+      - name: trip_duration_days
+        description: "Duración del viaje en días"
+        tests:
+          - not_null
+
+      - name: net_sales_amount
+        description: "Monto total de la venta neta (puede ser negativo por el reembolso)"
+        tests:
+          - not_null
